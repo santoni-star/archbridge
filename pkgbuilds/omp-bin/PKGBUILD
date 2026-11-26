@@ -1,0 +1,17 @@
+pkgname=omp-bin
+pkgver=19.2.1
+pkgrel=1
+pkgdesc='Oh My Pi (omp) terminal AI coding agent'
+arch=('x86_64')
+url='https://github.com/can1357/oh-my-pi'
+license=('MIT')
+depends=('glibc')
+provides=('omp')
+conflicts=('omp')
+options=('!strip')
+source=("omp-linux-x64-${pkgver}::https://github.com/can1357/oh-my-pi/releases/download/v${pkgver}/omp-linux-x64")
+sha256sums=('e8b937f9bf023baa147bdd300ad5421af0a6ef8b1f350c47a9a93d5fca94feca')
+
+package() {
+  install -Dm755 "${srcdir}/omp-linux-x64-${pkgver}" "${pkgdir}/usr/bin/omp"
+}

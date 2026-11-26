@@ -23,6 +23,7 @@ jobs:
         run: |
           shellcheck \
             build.sh scripts/*.sh ci/*.sh \
+            iso/airootfs/usr/bin/archbridge-live-session \
             pkgbuilds/archbridge-wine/files/usr/bin/* \
             pkgbuilds/archbridge-calamares-config/files/usr/bin/* \
             pkgbuilds/archbridge-calamares-config/files/usr/share/archbridge/installer/cleanup-chroot.sh

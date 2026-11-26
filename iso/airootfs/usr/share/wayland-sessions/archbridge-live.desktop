@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=ArchBridge Live
+Comment=ArchBridge Live CD session with startup language selection
+Exec=/usr/bin/archbridge-live-session
+Type=Application
+DesktopNames=KDE

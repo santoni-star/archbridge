@@ -10,6 +10,9 @@ log 'removing live user and live-only configuration'
 userdel -r liveuser 2>/dev/null || true
 rm -f /etc/sudoers.d/10-archbridge-live /etc/sudoers.d/g_wheel
 rm -f /etc/sddm.conf.d/autologin.conf
+rm -f /usr/share/wayland-sessions/archbridge-live.desktop \
+      /usr/bin/archbridge-live-session \
+      /usr/bin/archbridge-lang-picker
 rm -rf /etc/systemd/system/getty@tty1.service.d
 rm -f /etc/motd
 rm -f /usr/local/bin/choose-mirror /usr/local/bin/Installation_guide

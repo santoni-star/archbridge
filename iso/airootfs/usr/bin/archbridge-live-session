@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Live CD Wayland session wrapper: asks for system language on first boot
+# before launching Plasma so the desktop starts in the chosen language
+# without requiring a logout.
+set -uo pipefail
+
+LANG_ENV='/tmp/archbridge-lang.env'
+
+if [[ ! -f "$LANG_ENV" ]] && command -v kwin_wayland >/dev/null 2>&1; then
+  QT_QPA_PLATFORM=wayland kwin_wayland --no-lockscreen --exit-with-session /usr/bin/archbridge-lang-picker || true
+fi
+
+if [[ -f "$LANG_ENV" ]]; then
+  # shellcheck disable=SC1090
+  source "$LANG_ENV"
+fi
+
+if [[ -x /usr/lib/plasma-dbus-run-session-if-needed ]]; then
+  exec /usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
+fi
+exec /usr/bin/startplasma-wayland

@@ -46,6 +46,18 @@ for f in passwd shadow group gshadow; do
   cat "$ROOT/iso/accounts/$f" >> "$AIROOTFS/etc/$f"
 done
 
+# 3b. Generate additional locales for Live CD startup language selection.
+if [[ -f "$AIROOTFS/etc/locale.gen" ]]; then
+  sed -i -E \
+    -e 's/^#(en_US\.UTF-8 UTF-8)/\1/' \
+    -e 's/^#(uk_UA\.UTF-8 UTF-8)/\1/' \
+    -e 's/^#(pl_PL\.UTF-8 UTF-8)/\1/' \
+    -e 's/^#(de_DE\.UTF-8 UTF-8)/\1/' \
+    -e 's/^#(fr_FR\.UTF-8 UTF-8)/\1/' \
+    -e 's/^#(es_ES\.UTF-8 UTF-8)/\1/' \
+    "$AIROOTFS/etc/locale.gen"
+fi
+
 # 4. Drop releng networking in favour of NetworkManager.
 rm -f "$AIROOTFS/etc/resolv.conf"
 rm -f "$AIROOTFS"/etc/systemd/system/multi-user.target.wants/systemd-networkd.service \
@@ -83,6 +95,8 @@ cat >> "$PROFILE/profiledef.sh" <<'EOF'
 
 file_permissions+=(
   ["/etc/sudoers.d/10-archbridge-live"]="0:0:440"
+  ["/usr/bin/archbridge-live-session"]="0:0:755"
+  ["/usr/bin/archbridge-lang-picker"]="0:0:755"
   ["/home/liveuser"]="1000:1000:750"
   ["/home/liveuser/Desktop"]="1000:1000:750"
   ["/home/liveuser/Desktop/archbridge-installer.desktop"]="1000:1000:755"

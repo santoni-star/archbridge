@@ -25,6 +25,11 @@ because it is not in the official repositories.
 | `pkgbuilds/archbridge-calamares-config` | installer config, branding, launcher, cleanup |
 | `pkgbuilds/portproton` | PortProton launcher for Windows games & launchers |
 | `pkgbuilds/hermes-agent-bin` | Hermes Agent local AI assistant |
+| `pkgbuilds/antigravity-cli` | `agy` (Antigravity CLI) |
+| `pkgbuilds/omp-bin` | `omp` (Oh My Pi terminal AI coding agent) |
+| `pkgbuilds/pi-coding-agent` | `pi` (Pi minimal coding agent) |
+| `pkgbuilds/deepseek-harness` | `dsh` (DeepSeek Harness) |
+| `pkgbuilds/freellmapi-bin` | FreeLLMAPI local proxy & desktop app |
 | `iso/` | overlay applied on top of the stock archiso `releng` profile |
 | `scripts/build-pkgs.sh` | builds the packages into `out/repo` |
 | `scripts/build-iso.sh` | builds the ISO into `out/iso` |

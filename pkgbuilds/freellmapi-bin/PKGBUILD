@@ -1,0 +1,32 @@
+pkgname=freellmapi-bin
+pkgver=0.16.46
+pkgrel=1
+pkgdesc='FreeLLMAPI unified local proxy and desktop dashboard for free LLM tiers'
+arch=('x86_64')
+url='https://github.com/tashfeenahmed/freellmapi'
+license=('MIT')
+depends=('alsa-lib' 'gtk3' 'nss')
+provides=('freellmapi')
+options=('!strip')
+source=("https://github.com/tashfeenahmed/freellmapi/releases/download/v${pkgver}/freellmapi-desktop-${pkgver}.tar.xz")
+sha256sums=('SKIP')
+
+package() {
+  local dir bin
+  dir="$(find "${srcdir}" -maxdepth 1 -mindepth 1 -type d -name 'freellmapi*' | head -n1)"
+  install -d "${pkgdir}/opt/freellmapi" "${pkgdir}/usr/bin" "${pkgdir}/usr/share/applications"
+  cp -a "${dir}/." "${pkgdir}/opt/freellmapi/"
+
+  bin="$(find "${pkgdir}/opt/freellmapi" -maxdepth 1 -type f -executable ! -name '*.so*' ! -name 'chrome*' | head -n1)"
+  ln -s "/opt/freellmapi/$(basename "${bin}")" "${pkgdir}/usr/bin/freellmapi"
+
+  cat > "${pkgdir}/usr/share/applications/freellmapi.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=FreeLLMAPI
+Comment=Unified OpenAI-compatible proxy for free LLM tiers
+Exec=freellmapi %U
+Terminal=false
+Categories=Development;Utility;
+EOF
+}

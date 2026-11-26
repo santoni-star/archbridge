@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Startup language picker for ArchBridge Live CD."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QLabel,
+    QMainWindow,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+LANGUAGES = [
+    ("Українська (Ukrainian)", "uk_UA.UTF-8", "uk:en", "us,ua"),
+    ("English (US)", "en_US.UTF-8", "en_US:en", "us"),
+    ("Polski (Polish)", "pl_PL.UTF-8", "pl:en", "us,pl"),
+    ("Deutsch (German)", "de_DE.UTF-8", "de:en", "de,us"),
+    ("Français (French)", "fr_FR.UTF-8", "fr:en", "fr,us"),
+    ("Español (Spanish)", "es_ES.UTF-8", "es:en", "es,us"),
+]
+
+
+class LanguagePicker(QMainWindow):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWindowTitle("ArchBridge — Select Language")
+        self.setFixedSize(440, 230)
+
+        central = QWidget()
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(14)
+
+        title = QLabel("Select System Language / Оберіть мову системи")
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        title.setStyleSheet("font-size: 16px; font-weight: bold;")
+        layout.addWidget(title)
+
+        self.combo = QComboBox()
+        for label, *_ in LANGUAGES:
+            self.combo.addItem(label)
+        layout.addWidget(self.combo)
+
+        btn = QPushButton("Continue / Продовжити")
+        btn.setMinimumHeight(36)
+        btn.clicked.connect(self.apply_and_exit)
+        layout.addWidget(btn)
+
+    def apply_and_exit(self) -> None:
+        _, locale_utf8, lang_list, kb_layouts = LANGUAGES[self.combo.currentIndex()]
+
+        Path("/tmp/archbridge-lang.env").write_text(
+            f"export LANG={locale_utf8}\n"
+            f"export LC_ALL={locale_utf8}\n"
+            f"export LANGUAGE={lang_list}\n",
+            encoding="utf-8",
+        )
+
+        cfg = Path.home() / ".config"
+        cfg.mkdir(parents=True, exist_ok=True)
+        (cfg / "plasma-localerc").write_text(
+            f"[Formats]\nLANG={locale_utf8}\n\n[Translations]\nLANGUAGE={lang_list}\n",
+            encoding="utf-8",
+        )
+        (cfg / "kxkbrc").write_text(
+            "[Layout]\n"
+            "DisplayNames=,\n"
+            f"LayoutList={kb_layouts}\n"
+            "LayoutLoopCount=-1\n"
+            "Model=pc105\n"
+            "Options=grp:alt_shift_toggle,grp:win_space_toggle\n"
+            "ResetOldOptions=true\n"
+            "Use=true\n",
+            encoding="utf-8",
+        )
+
+        subprocess.run(
+            ["sudo", "sh", "-c", f"printf 'LANG=%s\\n' '{locale_utf8}' > /etc/locale.conf"],
+            check=False,
+        )
+        self.close()
+
+
+def main() -> int:
+    app = QApplication(sys.argv)
+    win = LanguagePicker()
+    win.show()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

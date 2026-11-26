@@ -30,6 +30,11 @@ packages=(
   'archbridge-calamares-config:-df --noconfirm'
   'portproton:-df --noconfirm'
   'hermes-agent-bin:-df --noconfirm'
+  'antigravity-cli:-df --noconfirm'
+  'omp-bin:-df --noconfirm'
+  'pi-coding-agent:-df --noconfirm'
+  'deepseek-harness:-df --noconfirm'
+  'freellmapi-bin:-df --noconfirm'
 )
 
 for entry in "${packages[@]}"; do

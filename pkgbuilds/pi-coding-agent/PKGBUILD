@@ -1,0 +1,22 @@
+pkgname=pi-coding-agent
+pkgver=1.6.1
+pkgrel=1
+pkgdesc='Pi minimal terminal coding agent'
+arch=('any')
+url='https://pi.dev'
+license=('MIT')
+depends=('nodejs')
+makedepends=('npm')
+provides=('pi')
+_npmname='@earendil-works/pi-coding-agent'
+source=("https://registry.npmjs.org/${_npmname}/-/pi-coding-agent-${pkgver}.tgz")
+noextract=("pi-coding-agent-${pkgver}.tgz")
+sha256sums=('SKIP')
+
+package() {
+  npm install -g --ignore-scripts \
+    --cache "${srcdir}/npm-cache" \
+    --prefix "${pkgdir}/usr" \
+    "${srcdir}/pi-coding-agent-${pkgver}.tgz"
+  chown -R root:root "${pkgdir}"
+}

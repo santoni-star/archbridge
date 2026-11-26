@@ -1,0 +1,23 @@
+pkgname=deepseek-harness
+pkgver=0.2.2rc5
+_npmver=0.2.2-rc.5
+pkgrel=1
+pkgdesc='DeepSeek Harness (dsh) modular AI agent'
+arch=('any')
+url='https://github.com/deepseek-ai/deepseek-harness'
+license=('MIT')
+depends=('nodejs')
+makedepends=('npm')
+provides=('dsh')
+_npmname='@deepseek-ai/dsh'
+source=("https://registry.npmjs.org/${_npmname}/-/dsh-${_npmver}.tgz")
+noextract=("dsh-${_npmver}.tgz")
+sha256sums=('SKIP')
+
+package() {
+  npm install -g --ignore-scripts \
+    --cache "${srcdir}/npm-cache" \
+    --prefix "${pkgdir}/usr" \
+    "${srcdir}/dsh-${_npmver}.tgz"
+  chown -R root:root "${pkgdir}"
+}
