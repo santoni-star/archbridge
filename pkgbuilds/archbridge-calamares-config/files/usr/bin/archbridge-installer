@@ -3,5 +3,13 @@
 # Calamares needs root; the live user has passwordless sudo.
 set -euo pipefail
 
+# Locate the squashfs image (supports both normal bootmnt and copytoram).
+SFS_LINK="/run/archbridge-airootfs.sfs"
+if [[ -f /run/archiso/bootmnt/arch/x86_64/airootfs.sfs ]]; then
+  sudo ln -sf /run/archiso/bootmnt/arch/x86_64/airootfs.sfs "$SFS_LINK"
+elif [[ -f /run/archiso/copytoram/airootfs.sfs ]]; then
+  sudo ln -sf /run/archiso/copytoram/airootfs.sfs "$SFS_LINK"
+fi
+
 # Root cannot always reach the Wayland socket, so use XWayland for the installer.
 exec sudo -E env QT_QPA_PLATFORM=xcb calamares "$@"

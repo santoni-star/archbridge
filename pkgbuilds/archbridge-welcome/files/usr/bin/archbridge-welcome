@@ -109,6 +109,22 @@ class WelcomeWindow(QMainWindow):
         self.cb_telegram = QCheckBox("Install Telegram Desktop (Flathub)")
         layout.addWidget(self.cb_telegram)
 
+        ai_label = QLabel("AI Agents (One-Click Install):")
+        ai_label.setStyleSheet("font-weight: bold; margin-top: 8px;")
+        layout.addWidget(ai_label)
+
+        self.cb_claude = QCheckBox("Claude Code (@anthropic-ai/claude-code)")
+        self.cb_codex = QCheckBox("OpenAI Codex CLI (@openai/codex)")
+        self.cb_gemini = QCheckBox("Gemini CLI (@google/gemini-cli)")
+        self.cb_copilot = QCheckBox("GitHub Copilot CLI (@github/copilot)")
+        self.cb_ollama = QCheckBox("Ollama (local LLM runner)")
+
+        layout.addWidget(self.cb_claude)
+        layout.addWidget(self.cb_codex)
+        layout.addWidget(self.cb_gemini)
+        layout.addWidget(self.cb_copilot)
+        layout.addWidget(self.cb_ollama)
+
         self.log_box = QTextEdit()
         self.log_box.setReadOnly(True)
         self.log_box.setPlaceholderText("Setup output will appear here...")
@@ -184,6 +200,41 @@ class WelcomeWindow(QMainWindow):
                 (
                     "Install Telegram",
                     ["flatpak", "install", "--user", "-y", "flathub", "org.telegram.desktop"],
+                )
+            )
+        if self.cb_claude.isChecked():
+            commands.append(
+                (
+                    "Install Claude Code",
+                    ["pkexec", "npm", "install", "-g", "@anthropic-ai/claude-code"],
+                )
+            )
+        if self.cb_codex.isChecked():
+            commands.append(
+                (
+                    "Install OpenAI Codex CLI",
+                    ["pkexec", "npm", "install", "-g", "@openai/codex"],
+                )
+            )
+        if self.cb_gemini.isChecked():
+            commands.append(
+                (
+                    "Install Gemini CLI",
+                    ["pkexec", "npm", "install", "-g", "@google/gemini-cli"],
+                )
+            )
+        if self.cb_copilot.isChecked():
+            commands.append(
+                (
+                    "Install GitHub Copilot CLI",
+                    ["pkexec", "npm", "install", "-g", "@github/copilot"],
+                )
+            )
+        if self.cb_ollama.isChecked():
+            commands.append(
+                (
+                    "Install Ollama",
+                    ["pkexec", "pacman", "-S", "--noconfirm", "--needed", "ollama"],
                 )
             )
 

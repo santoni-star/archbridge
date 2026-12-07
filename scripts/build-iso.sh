@@ -90,6 +90,8 @@ sed -i -E \
   -e 's|^iso_label=.*|iso_label="ARCHBRIDGE_$(date +%Y%m)"|' \
   -e 's|^iso_publisher=.*|iso_publisher="ArchBridge"|' \
   -e 's|^iso_application=.*|iso_application="ArchBridge live/installer"|' \
+  -e 's|^airootfs_image_type=.*|airootfs_image_type="squashfs"|' \
+  -e "s|^airootfs_image_tool_options=.*|airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '15')|" \
   "$PROFILE/profiledef.sh"
 cat >> "$PROFILE/profiledef.sh" <<'EOF'
 
